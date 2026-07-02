@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>منوال | Minwal</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+    <!-- ===========================
+واجهة البداية
+=========================== -->
+
+<div id="welcomeScreen" class="welcome-screen">
+
+    <div class="welcome-card">
+
+        <h1>منوال</h1>
+
+        <p>
+            اربط حسابك البنكي لبدء تحليل العمليات المالية بالذكاء الاصطناعي.
+        </p>
+
+        <div class="welcome-buttons">
+
+         <button class="start-btn" onclick="showLogin()">
+    تسجيل الدخول
+</button>
+            <button class="bank-btn" onclick="connectBank()">
+                ربط الحساب البنكي
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- نافذة تسجيل الدخول -->
+
+<div id="loginModal" class="login-modal">
+
+    <div class="login-box">
+
+        <h2>تسجيل الدخول</h2>
+
+        <p>أدخل الرقم السري للوصول إلى حسابك</p>
+
+        <input
+            type="password"
+            id="password"
+            placeholder="••••••"
+        >
+
+        <div class="login-buttons">
+
+            <button class="start-btn" onclick="login()">
+                دخول
+            </button>
+
+            <button class="bank-btn" onclick="closeLogin()">
+                إلغاء
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="background"></div>
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+<div class="logo">
+
+<h1>منوال</h1>
+
+<p>Smart Financial AI</p>
+
+</div>
+
+<ul>
+
+<li class="active" onclick="showPage('dashboard')">
+ لوحة التحكم
+</li>
+
+<li onclick="showPage('analysis')">
+ تحليل عملية
+</li>
+
+<li onclick="showPage('alerts')">
+ التنبيهات
+</li>
+
+<li onclick="showPage('subscriptions')">
+ الاشتراكات
+</li>
+
+<li onclick="showPage('forecast')">
+ التوقعات
+</li>
+
+<li onclick="showPage('reports')">
+ التقارير
+</li>
+
+<li onclick="showPage('settings')">
+ الإعدادات
+</li>
+
+</ul>
+
+</div>
+
+<div class="content">
+
+<!-- Dashboard -->
+
+<section id="dashboard" class="page active-page">
+
+<div class="top">
+
+<h2>
+مرحباً بك 👋
+</h2>
+
+<p>
+منوال يراقب معاملاتك المالية ويكتشف العمليات غير المعتادة باستخدام الذكاء الاصطناعي.
+</p>
+
+</div>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>إجمالي العمليات</h3>
+
+<h1 id="totalTransactions">
+152
+</h1>
+
+</div>
+
+<div class="card green">
+
+<h3>عمليات سليمة</h3>
+
+<h1 id="safeTransactions">
+145
+</h1>
+
+</div>
+
+<div class="card red">
+
+<h3>عمليات مشبوهة</h3>
+
+<h1 id="fraudTransactions">
+7
+</h1>
+
+</div>
+
+<div class="card orange">
+
+<h3>الاشتراكات</h3>
+
+<h1 id="subscriptionsCount">
+5
+</h1>
+
+</div>
+
+</div>
+
+<div class="dashboard-grid">
+
+<div class="chart-card">
+
+<h3>تحليل الإنفاق الشهري</h3>
+
+<canvas id="expenseChart"></canvas>
+
+</div>
+
+<div class="chart-card">
+
+<h3>مستوى الخطورة</h3>
+
+<canvas id="riskChart"></canvas>
+
+</div>
+
+</div>
+
+<div class="latest">
+
+<h3>
+
+آخر العمليات
+
+</h3>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>المتجر</th>
+
+<th>المبلغ</th>
+
+<th>المدينة</th>
+
+<th>الحالة</th>
+
+<th>الإجراء</th>
+
+</tr>
+
+</thead>
+
+<tbody id="transactionsTable">
+
+<tr>
+
+<td>Amazon</td>
+
+<td>870 ريال</td>
+
+<td>الرياض</td>
+
+<td class="danger">
+مشبوهة
+</td>
+
+<td>
+
+<button class="btn-red"
+onclick="openAnalysis(870,'Amazon','الرياض')">
+
+تحليل
+
+</button>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>Jarir</td>
+
+<td>220 ريال</td>
+
+<td>جدة</td>
+
+<td class="safe">
+
+طبيعية
+
+</td>
+
+<td>
+
+<button class="btn-green"
+onclick="openAnalysis(220,'Jarir','جدة')">
+
+عرض
+
+</button>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>Netflix</td>
+
+<td>49 ريال</td>
+
+<td>اشتراك</td>
+
+<td class="warning">
+
+متكرر
+
+</td>
+
+<td>
+
+<button class="btn-orange"
+onclick="showPage('subscriptions')">
+
+تفاصيل
+
+</button>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+<!-- ========================================= -->
+<!-- صفحة تحليل العملية -->
+<!-- ========================================= -->
+
+<section id="analysis" class="page">
+
+<div class="analysis-container">
+
+<div class="analysis-header">
+
+<h2>تحليل العملية المالية</h2>
+
+<p>
+يقوم منوال بتحليل العملية باستخدام الذكاء الاصطناعي وشرح سبب القرار.
+</p>
+
+</div>
+
+<div class="analysis-grid">
+
+<div class="risk-card">
+
+<div class="risk-circle" id="riskCircle">
+
+<h1 id="riskPercent">
+0%
+</h1>
+
+<p>
+Risk Score
+</p>
+
+</div>
+
+<h3 id="riskStatus">
+بانتظار التحليل...
+</h3>
+
+</div>
+
+<div class="details-card">
+
+<h2>
+بيانات العملية
+</h2>
+
+<div class="detail">
+
+<span>المتجر</span>
+
+<strong id="merchantName">
+
+Amazon
+
+</strong>
+
+</div>
+
+<div class="detail">
+
+<span>المبلغ</span>
+
+<strong id="amountValue">
+
+870 ريال
+
+</strong>
+
+</div>
+
+<div class="detail">
+
+<span>المدينة</span>
+
+<strong id="cityValue">
+
+الرياض
+
+</strong>
+
+</div>
+
+<div class="detail">
+
+<span>الوقت</span>
+
+<strong id="timeValue">
+
+10:45 PM
+
+</strong>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="reason-box">
+
+<h2>
+
+سبب الاشتباه
+</h2>
+
+<ul id="reasonList">
+
+<li>بانتظار التحليل...</li>
+
+</ul>
+
+</div>
+
+<div class="recommend-box">
+
+<h2>
+
+التوصية
+
+</h2>
+
+<p id="recommendation">
+
+سيتم إنشاء التوصية بعد انتهاء التحليل.
+
+</p>
+
+</div>
+
+<div class="buttons">
+
+<button class="confirm-btn"
+
+onclick="confirmTransaction()">
+
+✔ تأكيد العملية
+
+</button>
+
+<button class="report-btn"
+
+onclick="reportTransaction()">
+
+🚨 إبلاغ عن العملية
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================================= -->
+<!-- صفحة التنبيهات -->
+<!-- ========================================= -->
+
+<section id="alerts" class="page">
+
+<h2>
+
+التنبيهات الذكية
+
+</h2>
+
+<div class="alert-list">
+
+<div class="alert danger">
+
+<h3>
+
+🚨 عملية غير معتادة
+
+</h3>
+
+<p>
+
+تم اكتشاف عملية مرتفعة القيمة مقارنة بنمط إنفاقك.
+
+</p>
+
+</div>
+
+<div class="alert warning">
+
+<h3>
+
+📺 اشتراك متكرر
+
+</h3>
+
+<p>
+
+تم اكتشاف اشتراك قد لا تستخدمه.
+
+</p>
+
+</div>
+
+<div class="alert success">
+
+<h3>
+
+✅ إنفاق طبيعي
+
+</h3>
+
+<p>
+
+آخر عملياتك تتوافق مع نمط الإنفاق المعتاد.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================================= -->
+<!-- صفحة الاشتراكات -->
+<!-- ========================================= -->
+
+<section id="subscriptions" class="page">
+
+<h2>
+
+الاشتراكات المنسية
+
+</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>الخدمة</th>
+
+<th>المبلغ</th>
+
+<th>الحالة</th>
+
+<th>الإجراء</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td>Netflix</td>
+
+<td>49 ريال</td>
+
+<td>نشط</td>
+
+<td>
+
+<button class="btn-red">
+
+إلغاء
+
+</button>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>Spotify</td>
+
+<td>22 ريال</td>
+
+<td>نشط</td>
+
+<td>
+
+<button class="btn-red">
+
+إلغاء
+
+</button>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>Shahid</td>
+
+<td>39 ريال</td>
+
+<td>منسي</td>
+
+<td>
+
+<button class="btn-orange">
+
+مراجعة
+
+</button>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</section>
+<!-- ========================================= -->
+<!-- صفحة التوقعات -->
+<!-- ========================================= -->
+
+<section id="forecast" class="page">
+
+<div class="section-title">
+<h2>التوقعات المستقبلية</h2>
+<p>يتوقع منوال إنفاقك القادم اعتمادًا على نمطك السابق.</p>
+</div>
+
+<div class="forecast-cards">
+
+<div class="forecast-card">
+
+<h3>الإنفاق المتوقع هذا الأسبوع</h3>
+
+<h1>2,850 ريال</h1>
+
+</div>
+
+<div class="forecast-card">
+
+<h3>الإنفاق المتوقع هذا الشهر</h3>
+
+<h1>9,700 ريال</h1>
+
+</div>
+
+<div class="forecast-card">
+
+<h3>احتمال تجاوز الميزانية</h3>
+
+<h1 class="red">78%</h1>
+
+</div>
+
+</div>
+
+<div class="chart-card">
+
+<h3>التوقعات المستقبلية</h3>
+
+<canvas id="forecastChart"></canvas>
+
+</div>
+
+</section>
+
+<!-- ========================================= -->
+<!-- التقارير -->
+<!-- ========================================= -->
+
+<section id="reports" class="page">
+
+<div class="section-title">
+
+<h2>التقارير المالية</h2>
+
+<p>ملخص شامل لنشاط الحساب.</p>
+
+</div>
+
+<div class="report-grid">
+
+<div class="report-card">
+
+<h3>إجمالي الإنفاق</h3>
+
+<h1>18,450 ريال</h1>
+
+</div>
+
+<div class="report-card">
+
+<h3>المتوسط اليومي</h3>
+
+<h1>615 ريال</h1>
+
+</div>
+
+<div class="report-card">
+
+<h3>عدد التنبيهات</h3>
+
+<h1>7</h1>
+
+</div>
+
+<div class="report-card">
+
+<h3>الاشتراكات المكتشفة</h3>
+
+<h1>5</h1>
+
+</div>
+
+</div>
+
+<div class="chart-card">
+
+<h3>توزيع الإنفاق</h3>
+
+<canvas id="categoryChart"></canvas>
+
+</div>
+
+<div class="saving-box">
+<h3>اقتراحات</h3>
+
+
+<ul>
+
+<li>تقليل الإنفاق على المطاعم بنسبة 20٪.</li>
+
+<li>إلغاء الاشتراكات غير المستخدمة.</li>
+
+<li>تحديد ميزانية أسبوعية للمشتريات.</li>
+
+<li>تقليل عمليات الشراء الليلية.</li>
+
+</ul>
+
+</div>
+
+</section>
+
+<!-- ========================================= -->
+<!-- الإعدادات -->
+<!-- ========================================= -->
+
+<section id="settings" class="page">
+
+<h2>الإعدادات</h2>
+
+<div class="settings-box">
+
+<label>
+
+<input type="checkbox" checked>
+
+تفعيل التنبيهات الفورية
+
+</label>
+
+<label>
+
+<input type="checkbox" checked>
+
+اكتشاف الاشتراكات تلقائياً
+
+</label>
+
+<label>
+
+<input type="checkbox" checked>
+
+تفعيل سبب الاشتباه
+
+</label>
+
+<label>
+
+<input type="checkbox">
+
+الوضع الليلي
+
+</label>
+
+</div>
+
+<div class="whitelist">
+
+<h2>القائمة البيضاء</h2>
+
+<p>
+
+المتاجر الموثوقة التي لن يتم اعتبارها مشبوهة.
+
+</p>
+
+<ul>
+
+<li>Jarir</li>
+
+<li>Panda</li>
+
+<li>Amazon</li>
+
+<li>STC Pay</li>
+
+<li>Apple</li>
+
+</ul>
+
+</div>
+
+</section>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
